@@ -1,0 +1,30 @@
+server:
+  port: 8080
+
+spring:
+  datasource:
+    url: jdbc:mysql://localhost:3306/test_db?useUnicode=true&characterEncoding=UTF-8&serverTimezone=UTC
+    username: root
+    password: root
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  redis:
+    host: 127.0.0.1
+    port: 6379
+    database: 0
+
+mybatis-plus:
+  mapper-locations: classpath:/mapper/*.xml
+  type-aliases-package: com.example.demo.entity
+
+jwt:
+  secret: yourSuperStrongSecretKeyHere1234567890!@#
+  expiration: 604800000 # 7天，单位毫秒
+
+captcha:
+  expire-seconds: 120
+  key-prefix: 'captcha:login:'
+
+logging:
+  config: classpath:log4j2.xml
+  # 日志级别和格式由 log4j2.xml 控制
+
